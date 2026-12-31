@@ -6,16 +6,13 @@
 #  [Delete]      removes the entry
 #  [Back]        returns to the list
 
-execute if score #count entities matches 0 run return run tellraw @s [{text:"No entities saved yet",color:"red"},{text:" [Add Entity]",color:"green",click_event:{action:"run_command",command:"trigger menus set 2"},hover_event:{action:"show_text",value:"Get the Add Entity tool"}}]
+# Runs when [Edit] is clicked in the list (edit_entry = that row's index)
 
-# header
-execute unless data storage mcbtn:data rest[0] run tellraw @s {text:"#  |    X     Y     Z  |  Entity ID |      Action",color:"yellow"}
+# 1. Remember which entry was clicked
+# copy to #selected now, because tick resets edit_entry right after
+scoreboard players operation #selected entities = @s edit_entry
+# macros read storage, not scores, so copy it there too
+execute store result storage mcbtn:data sel.index int 1 run scoreboard players get #selected entities
 
-# row
-execute unless data storage mcbtn:data rest[0] run data modify storage mcbtn:data rest set from storage mcbtn:data entities
-function mcbtn:modify_entries/row with storage mcbtn:data rest[0]
-data remove storage mcbtn:data rest[0]
-
-# this is where it moves to the next one
-execute if data storage mcbtn:data rest[0] run function mcbtn:check_entries/entry_to_check
-tellraw @s ["",{text:" [Edit Entries]",color:"blue",click_event:{action:"run_command",command:"trigger menus set 4"},hover_event:{action:"show_text",value:"Edit saved entities"}},{text:"  edit saved ones",color:"gray"}]
+# 2. Look up that entry and show the options
+function mcbtn:modify_entries/show_entry with storage mcbtn:data sel
