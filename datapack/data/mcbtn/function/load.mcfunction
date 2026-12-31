@@ -25,6 +25,10 @@ scoreboard objectives add add_entity minecraft.used:minecraft.carrot_on_a_stick
 
 scoreboard objectives add edit_entry trigger
 
+# Remember each entry last state
+scoreboard objectives add mcha_state dummy
+
+
 # Debug:
 # in game /scoreboard players reset * wipes most -> remaining are objectives which are annoying to clear
 # entites counter tools

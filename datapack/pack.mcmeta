@@ -1,5 +1,5 @@
 {
-  "_comment": "Need to add lever functionality too initial + tested entry to crete and the dynamic view (show_rows) does not work yet. To be tested. The increment of the number of entites after using the carrot on stick is too early and supposed to be after signing the book and 'Saved ID'",
+  "_comment": "Need to add lever functionality too",
   "pack": {
     "pack_format": 48,
     "description": "MultiButtonStateLoggerV2" 
