@@ -27,5 +27,4 @@ advancement revoke @s only mcbtn:book_written
 execute if items entity @s weapon.mainhand writable_book[custom_data~{mcbtn_use:"create"}] run function mcbtn:create_entity/save_id
 
 
-execute if items entity @s weapon.mainhand writable_book[custom_data~{mcbtn_use:"modify"}] run function mcbtn:modify_entries/entry_to_modify
-
+execute if items entity @s weapon.mainhand writable_book[custom_data~{mcbtn_use:"modify"}] run function mcbtn:modify_entries/save_new_id

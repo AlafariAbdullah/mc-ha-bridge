@@ -13,7 +13,6 @@ clear @s carrot_on_a_stick[custom_data~{mcbtn_tool:1b}]
 tellraw @s ["",{text:"[",color:"dark_gray"},{text:"MC-HA-Bridge",color:"gold"},{text:"] ",color:"dark_gray"},{score:{name:"#x",objective:"entities"}}," ",{score:{name:"#y",objective:"entities"}}," ",{score:{name:"#z",objective:"entities"}}]
 
 execute store result score #count entities run data get storage mcbtn:data entities
-scoreboard players add #count entities 1
 
 # Because above storage in entities is only temporary, we want to make a storage 
 # Table:

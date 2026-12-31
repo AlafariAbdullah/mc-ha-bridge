@@ -5,6 +5,7 @@ data modify storage mcbtn:data input set from entity @s SelectedItem.components.
 function mcbtn:create_entity/trim
 data modify storage mcbtn:data entities[-1].entityid set from storage mcbtn:data input
 clear @s writable_book[custom_data~{mcbtn_tool:1b}]
+scoreboard players add #count entities 1
 tellraw @s ["Saved ID: ",{nbt:"entities[-1].entityid",storage:"mcbtn:data"}]
 
 
