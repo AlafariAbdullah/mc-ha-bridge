@@ -46,6 +46,10 @@ scoreboard players enable @a edit_entry
 
 
 
+# Live watch
+execute if data storage mcbtn:data entities[0] run function mcbtn:report/watch_start
+
+
 
 
 
