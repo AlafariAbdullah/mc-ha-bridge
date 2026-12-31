@@ -1,0 +1,17 @@
+{
+  "criteria": {
+    "written": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [{
+          "items": "minecraft:writable_book",
+          "predicates": {
+            "minecraft:custom_data": "{mcbtn_tool:1b}",
+            "minecraft:writable_book_content": { "pages": { "size": { "min": 1 } } }
+          }
+        }]
+      }
+    }
+  },
+  "rewards": { "function": "mcbtn:book_done" }
+}
