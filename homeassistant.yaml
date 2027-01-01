@@ -1,0 +1,11 @@
+alias: MC Buttons
+description: ''
+triggers:
+  - webhook_id: mc_bridge
+    local_only: false
+    trigger: webhook
+actions:
+  - action: homeassistant.toggle
+    target:
+      entity_id: '{{ trigger.json.id}}'
+mode: parallel
